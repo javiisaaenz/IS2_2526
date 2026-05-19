@@ -1,5 +1,20 @@
 package es.unican.is2;
 
+<<<<<<< HEAD
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.DefaultListModel;
+import javax.swing.JTextField;
+import javax.swing.JLabel;
+
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+import javax.swing.JList;
+import javax.swing.border.LineBorder;
+=======
+>>>>>>> 5b1cdb4dd9eb3723794704ff3d5faa9cd850831e
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
