@@ -1,8 +1,7 @@
 package es.unican.is2;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import org.junit.jupiter.api.Test;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
+import org.junit.Test;
 
 public class TransporteTest {
 
@@ -11,19 +10,19 @@ public class TransporteTest {
 
         // Casos validos
         Transporte sut = new Transporte(1, CategoriaTransporte.Mercancias, 1);
-        assertEquals(1, sut.horas());
+        assertEquals(1, sut.horas(), 0.001);
         assertEquals(CategoriaTransporte.Mercancias, sut.categoria());
         assertEquals(1, sut.ton());
         assertEquals(0, sut.getPersonas());
         
         sut = new Transporte(10, CategoriaTransporte.MercanciasPeligrosas, 1000);
-        assertEquals(10, sut.horas());
+        assertEquals(10, sut.horas(), 0.001);
         assertEquals(CategoriaTransporte.MercanciasPeligrosas, sut.categoria());
         assertEquals(1000, sut.ton());
         assertEquals(0, sut.getPersonas());
 
         sut = new Transporte(10, CategoriaTransporte.Personas, 10);
-        assertEquals(10, sut.horas());
+        assertEquals(10, sut.horas(), 0.001);
         assertEquals(CategoriaTransporte.Personas, sut.categoria());
         assertEquals(10, sut.getPersonas());
         assertEquals(0, sut.ton());
