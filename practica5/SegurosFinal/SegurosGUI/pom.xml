@@ -45,12 +45,28 @@
       <artifactId>SegurosCommon</artifactId>
       <version>1.0-SNAPSHOT</version>
     </dependency>
+<<<<<<< HEAD
+=======
+
+    <dependency>
+      <groupId>es.unican.is2</groupId>
+      <artifactId>SegurosBusiness</artifactId>
+      <version>1.0-SNAPSHOT</version>
+    </dependency>
+    <dependency>
+      <groupId>es.unican.is2</groupId>
+      <artifactId>SegurosDA0H2</artifactId>
+      <version>1.0-SNAPSHOT</version>
+    </dependency>
+
+>>>>>>> 5b1cdb4dd9eb3723794704ff3d5faa9cd850831e
     <dependency>
       <groupId>org.assertj</groupId>
       <artifactId>assertj-swing-junit</artifactId>
       <version>3.17.1</version>
       <scope>test</scope>
     </dependency>
+<<<<<<< HEAD
     <dependency>
       <groupId>es.unican.is2</groupId>
       <artifactId>SegurosDA0H2</artifactId>
@@ -63,6 +79,9 @@
       <version>1.0-SNAPSHOT</version>
       <scope>test</scope>
     </dependency>
+=======
+
+>>>>>>> 5b1cdb4dd9eb3723794704ff3d5faa9cd850831e
   </dependencies>
 
   <build>
@@ -145,6 +164,20 @@
             </execution>
           </executions>
         </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>3.2.5</version>
+          <executions>
+            <execution>
+              <goals>
+                <goal>integration-test</goal>
+                <goal>verify</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+
       </plugins>
     </pluginManagement>
   </build>
