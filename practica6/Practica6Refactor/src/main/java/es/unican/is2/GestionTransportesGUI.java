@@ -12,9 +12,20 @@ import fundamentos.Menu;
  */
 public class GestionTransportesGUI {
 
+	//WMC = CC main() + CC mensaje() = 17 + 1 = 18
+	//WMCn = WMC / numero de metodos = 18 / 2 = 9
+	//CCog clase = 34 + 0 = 34
+	//CCcogn = CCog clase / numero de metodos = 34 / 2 = 17
+	//CBO clase = 4 (depende de gestionTransportes, Conductor, Transporte y CategoriaTransporte)
+	//DIT clase = 0 (no hereda de ninguna clase)
+	//NOC clase = 0 (ninguna clase hereda de GestionTransportesGUI.java)
+
+
 	/**
 	 * Programa principal basado en menu
 	 */
+		//CC main() =  1 (while) + 7(cases) + 6 (ifs/condiciones) + 2(for)  + 1 = 17
+	//CCog main() = 1 + 2 + 3 + 3 + 4 + 1 + 3 + 1+ 3 + 4 + 1 + 3 + 1 + 4 = 34
 	public static void main(String[] args) {
 		// opciones del menu
 		final int ANHADE_CONDUCTOR = 0, ANHADE_TRANSPORTE = 1, 
@@ -37,11 +48,11 @@ public class GestionTransportesGUI {
 		int opcion;
 
 		// lazo de espera de comandos del usuario
-		while(true) {
+		while(true) {									//+1 por el while
 			opcion = menu.leeOpcion();
 
 			// realiza las acciones dependiendo de la opcion elegida
-			switch (opcion) {
+			switch (opcion) {									//+1 por el switch + 1 anidado
 			case  ANHADE_CONDUCTOR:
 				lect = new Lectura("Datos Conductor");
 				lect.creaEntrada("DNI", "");
@@ -56,7 +67,7 @@ public class GestionTransportesGUI {
 				String apellido2 = lect.leeString("Apellido2");
 				String direccion = lect.leeString("Direccion");
 				// Anhade el conductor
-				if (!gt.anhadeConductor(dni, nombre, apellido1, apellido2, direccion)) 
+				if (!gt.anhadeConductor(dni, nombre, apellido1, apellido2, direccion)) //+1 por el if + 2 anidado 
 					mensaje("ERROR", "Ya existe un conductor con DNI "+dni);
 				break;
 
@@ -76,8 +87,8 @@ public class GestionTransportesGUI {
 
 				TransporteAbstract t;
 				c = gt.buscaConductor(dni);
-				if (c!=null) {
-					switch (tipo) {
+				if (c!=null) {//+1 por el if + 2 anidado
+					switch (tipo) {//+1 por el switch + 3 anidado 
 						case "P":
 							t = new TransportePersonas(horas, personas);
 							c.anhadeTransporte(t);
@@ -91,7 +102,7 @@ public class GestionTransportesGUI {
 							c.anhadeTransporte(t);
 							break;		
 					}
-				} else {
+				} else {//+1 por el else
 					mensaje("ERROR", "No existe un conductor con DNI "+dni);
 				}
 				break;
@@ -102,9 +113,9 @@ public class GestionTransportesGUI {
 				lect.esperaYCierra();
 				dni = lect.leeString("DNI");
 				c = gt.buscaConductor(dni);
-				if (c!=null){
+				if (c!=null){//+1 por el if + 2 anidado
 					mensaje("Sueldo", "El sueldo del conductor es: "+c.sueldo());
-				} else {
+				} else {//+1 por el else
 					mensaje("ERROR", "No existe un conductor con DNI "+dni);
 				}
  				break;
@@ -112,20 +123,20 @@ public class GestionTransportesGUI {
 			case MEJOR_CONDUCTOR:
 				List<Conductor> resultado = new LinkedList<>();
 				double maxSueldo = 0.0;
-				for (Conductor conductor : gt.conductores()) {
-					if (conductor.sueldo() > maxSueldo) {
+				for (Conductor conductor : gt.conductores()) {//+1 por el for + 2 anidado
+					if (conductor.sueldo() > maxSueldo) {//+1 por el if + 3 anidado
 						maxSueldo = conductor.sueldo();
 						resultado.clear();
 						resultado.add(conductor);
-					} else if (conductor.sueldo() == maxSueldo) {
+					} else if (conductor.sueldo() == maxSueldo) {//+1 por el else if
 						resultado.add(conductor);
 					}
 				}		
 				String msj = "";
-				if (resultado.size() == 0) {
+				if (resultado.size() == 0) {//+1 por el if + 2 anidado
 					msj = "No hay conductores";
-				} else {
-					for (Conductor conductor : resultado) {
+				} else {//+1 por el else
+					for (Conductor conductor : resultado) {//+1 por el for + 3 anidado
 						msj += conductor.getNombre() + " "+conductor.getNombre()+"\n";
 					}
 				}
@@ -140,6 +151,8 @@ public class GestionTransportesGUI {
 	 * @param titulo titulo de la ventana
 	 * @param txt texto contenido en la ventana
 	 */
+	//CC mensaje() = 1
+	//CCog mensaje() = 0
 	private static void mensaje(String titulo, String txt) {
 		Mensaje msj = new Mensaje(titulo);
 		msj.escribe(txt);
